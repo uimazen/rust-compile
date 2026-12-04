@@ -1,0 +1,26 @@
+[package]
+name = "vespera"
+version = "0.1.0"
+description = "Vespera Console Launcher"
+authors = ["Vespera Contributors"]
+edition = "2021"
+
+[lib]
+name = "vespera_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+dirs = "5"
+sysinfo = "0.32"
+gilrs = "0.11"
+opener = "0.7"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
