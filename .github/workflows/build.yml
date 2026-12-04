@@ -1,0 +1,31 @@
+name: Build Vespera Windows
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm install
+      - run: node scripts/gen-icon.mjs
+      - run: npx tauri icon app-icon.png
+      - run: npm run tauri build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: vespera-windows-x64
+          if-no-files-found: error
+          path: |
+            src-tauri/target/release/vespera.exe
+            src-tauri/target/release/*.dll
